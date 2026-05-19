@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ghadalyn E. Ismali | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #1a2f45;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5f0e8;
+      --cream-dark: #ede7d9;
+      --text-dark: #1a1a2e;
+      --text-mid: #3d4f63;
+      --text-light: #7a8fa6;
+      --white: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(13, 27, 42, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(245,240,232,0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 65vw; height: 65vw;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.1);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -5%; right: 5%;
+      width: 40vw; height: 40vw;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.06);
+      pointer-events: none;
+    }
+
+    .hero-text {
+      padding: 8rem 5% 6rem 8%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-name span {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      color: rgba(245,240,232,0.55);
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.55s forwards;
+    }
+
+    .hero-summary {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: rgba(245,240,232,0.65);
+      max-width: 480px;
+      font-weight: 300;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 400;
+      transition: border-color 0.3s, background 0.3s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 3rem 2.5rem;
+      max-width: 340px;
+      width: 90%;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 1s forwards;
+    }
+
+    .hero-stat {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+
+    .hero-stat:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.45);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 7rem 8%; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+/* ─── PROFILE IMAGE STYLING ─── */
+    .hero-profile-img {
+      width: 280px;
+      height: 340px;
+      object-fit: cover;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      margin-right: -4rem;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 5%;
+    }
+
+    @media (max-width: 900px) {
+      .hero-visual {
+        height: auto;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 3rem 0;
+      }
+      .hero-profile-img {
+        margin-right: 0;
+        width: 240px;
+        height: 290px;
+      }
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-left { position: sticky; top: 6rem; }
+
+    .about-accent {
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(201,168,76,0.25);
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+  
+    .about-accent::after {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px;
+      right: -12px; bottom: -12px;
+      border: 1px solid rgba(201,168,76,0.12);
+      pointer-events: none;
+    }
+
+    .about-meta {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 2;
+      letter-spacing: 0.03em;
+    }
+
+    .about-meta strong {
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .about-body p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-mid);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .about-body p:first-of-type {
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 400;
+      line-height: 1.8;
+    }
+
+/* ─── ABOUT SECTION IMAGE STYLING ─── */
+    .about-profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* This keeps your face perfectly proportioned without stretching */
+      display: block;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience {
+      background: var(--cream);
+    }
+
+    .exp-grid {
+      display: grid;
+      gap: 0;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(13,27,42,0.08);
+      transition: background 0.3s;
+    }
+
+    .exp-item:first-child { border-top: 1px solid rgba(13,27,42,0.08); }
+
+    .exp-meta {
+      padding-top: 0.25rem;
+    }
+
+    .exp-date {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .exp-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      padding-left: 1.2rem;
+      position: relative;
+      font-weight: 300;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills {
+      background: var(--navy);
+    }
+
+    #skills .section-title { color: var(--white); }
+    #skills .section-tag { color: var(--gold); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .skill-group {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .skill-group:hover {
+      background: rgba(201,168,76,0.05);
+      border-color: rgba(201,168,76,0.3);
+    }
+
+    .skill-group-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.7);
+      background: rgba(255,255,255,0.06);
+      padding: 0.4rem 0.9rem;
+      letter-spacing: 0.05em;
+      font-weight: 300;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left .section-title { margin-bottom: 1rem; }
+
+    .contact-desc {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201,168,76,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .contact-item-text { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; line-height: 1.6; }
+    .contact-item-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-light); margin-bottom: 0.2rem; }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      padding: 0.9rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      background: var(--navy);
+      color: var(--gold);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover { background: var(--navy-mid); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      padding: 2.5rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 8rem 6% 3rem; }
+      .hero-visual { height: 300px; }
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-left { position: static; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      nav { padding: 1rem 5%; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 5rem 6%; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-name { font-size: 2.8rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Ghadalyn E. Ismali</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Professional Portfolio</p>
+      <h1 class="hero-name">Ghadalyn<br><span>E. Ismali</span></h1>
+      <p class="hero-title">Customer Service Specialist &amp; Quality Control Analyst &amp; Medical Healthcare Assistant</p>
+      <p class="hero-summary">
+        Versatile professional with over five years of experience in BPO, specializing in quality control, customer service, and technical support — with a background spanning fintech compliance, telecom accounts, and pharmaceutical representation.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#experience" class="btn-outline">View Experience</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-stat">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Industries Served</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Languages Spoken</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left reveal">
+  <div class="about-accent">
+    <img src="photo.jpeg" alt="Ghadalyn E. Ismali" class="about-profile-img">
+  </div>
+  <div class="about-meta">
+        <div><strong>Location</strong><br>Davao City, Philippines</div><br>
+        <div><strong>Languages</strong><br>English · Arabic · Filipino</div><br>
+        <div><strong>Education</strong><br>B.S. Pharmacy<br>Universidad de Zamboanga, 2020</div><br>
+        <div><strong>Email</strong><br>ghadaedrisismali@gmail.com</div>
+      </div>
+    </div>
+    <div class="about-body">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">A versatile professional<br>driven by results</h2>
+      <div class="section-line"></div>
+      <p>
+        I am a results-oriented professional with a diverse career spanning BPO operations, financial compliance, telecommunications, and pharmaceutical services. My adaptability across industries reflects my commitment to continuous growth and delivering excellence in every role.
+      </p>
+      <p>
+        In my most recent role as a remote Quality Control Analyst, I work at the intersection of technology and regulatory compliance — testing and validating AML system outputs to ensure they meet rigorous global financial standards. I take pride in maintaining the data accuracy that underpins international security frameworks.
+      </p>
+      <p>
+        Before transitioning into compliance, I spent several years in customer-facing BPO roles where I managed high-volume AT&T and DIRECTV accounts, leveraged CRM platforms like Salesforce and Zendesk, and consistently met and exceeded sales targets through natural, customer-first upselling.
+      </p>
+      <p>
+        My background in pharmacy equipped me with a meticulous eye for detail, strong ethical grounding, and the ability to communicate complex information clearly — qualities that continue to serve me across every professional chapter.
+      </p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="reveal">
+      <div class="section-tag">Career History</div>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Feb 2025 – Apr 2026</div>
+          <div class="exp-company">Cybertexex Ltd. · Remote</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Quality Control Analyst</div>
+          <ul class="exp-bullets">
+            <li>Test and validate outputs of automated Anti-Money Laundering (AML) systems to ensure compliance with global financial regulations.</li>
+            <li>Analyze and correct complex graphical and numerical data to identify bottlenecks in validation processes.</li>
+            <li>Contribute to international security standards by maintaining high data accuracy.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Jul 2023 – Feb 2025</div>
+          <div class="exp-company">Sutherland Global Services</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Customer Service Representative</div>
+          <ul class="exp-bullets">
+            <li>Managed DIRECTV and AT&T accounts, resolving billing inquiries and technical service issues.</li>
+            <li>Utilized product knowledge to upsell tailored solutions, consistently meeting performance targets.</li>
+            <li>Tracked shipment status and provided account support to ensure high customer satisfaction.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Mar 2021 – Jun 2023</div>
+          <div class="exp-company">VXI Global Solution</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Customer Service Representative</div>
+          <ul class="exp-bullets">
+            <li>Handled AT&T Telco accounts, resolving customer issues through multi-channel communication.</li>
+            <li>Promoted and upsold AT&T products and services to expand account value.</li>
+            <li>Managed customer concerns using CRM tools including Salesforce and Zendesk.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-date">Mar 2020 – Feb 2021</div>
+          <div class="exp-company">Centex Pharma</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Pharmacy Assistant / Medical Representative</div>
+          <ul class="exp-bullets">
+            <li>Dispensed medications, managed inventory, and processed prescriptions according to safety standards.</li>
+            <li>Promoted pharmaceutical products to healthcare professionals to build long-term provider relationships.</li>
+            <li>Provided patient education and ensured proper medication storage.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <div class="section-tag">Competencies</div>
+      <h2 class="section-title" style="color:var(--white)">Skills &amp; Expertise</h2>
+      <div class="section-line" style="margin-bottom:3rem"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Technical</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Salesforce CRM</span>
+          <span class="skill-tag">Bellsouth</span>
+	  <span class="skill-tag">Teams</span>
+	  <span class="skill-tag">Office 365</span>
+          <span class="skill-tag">Mattermost</span>
+          <span class="skill-tag">AML System Validation</span>
+          <span class="skill-tag">Data Entry &amp; Accuracy</span>
+          <span class="skill-tag">Technical Troubleshooting</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Professional</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Sales &amp; Upselling</span>
+	  <span class="skill-tag">Medical Terminology</span>
+   	  <span class="skill-tag">Patient Education</span>
+          <span class="skill-tag">Billing Resolution</span>
+          <span class="skill-tag">Conflict Resolution</span>
+          <span class="skill-tag">Customer Retention</span>
+          <span class="skill-tag">QC &amp; Compliance</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Adaptability</span>
+          <span class="skill-tag">Multitasking</span>
+          <span class="skill-tag">Team Collaboration</span>
+          <span class="skill-tag">Independent Work</span>
+          <span class="skill-tag">Fast learner</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left reveal">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Let's work<br>together</h2>
+      <div class="section-line"></div>
+      <p class="contact-desc">
+        Open to remote opportunities in medical healthcare assistant, quality assurance, customer service leadership, or compliance roles. Feel free to reach out — I'd love to connect.
+      </p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-text">ghadaedrisismali@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">☎</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-text">+63 967 365 5360</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">◎</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-text">Davao City, Philippines</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="How can I help?"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the opportunity..."></textarea>
+      </div>
+      <button class="form-submit">Send Message</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">G. E. Ismali</div>
+    <div class="footer-copy">© 2025 Ghadalyn E. Ismali · All rights reserved</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    // Form submit placeholder
+    document.querySelector('.form-submit').addEventListener('click', () => {
+      alert('Thank you for reaching out! Ghadalyn will get back to you soon.');
+    });
+  </script>
+</body>
+</html>
